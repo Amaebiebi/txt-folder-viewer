@@ -2,6 +2,6 @@
 # 実装
 
 - [[Java]]
-- JavaFX
+- [[JavaFX]]
 - [[Maven]]
 
