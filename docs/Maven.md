@@ -28,4 +28,9 @@ mvn archetype:generate -DarchetypeGroupId=org.openjfx -DarchetypeArtifactId=java
 - mvn clean javafx:run
 
 
+# pom.xml
+javafx-maven-pluginは実行補助ツール
+プラグインのバージョンも修正することで、エラーが出なくなった
+
+
 
