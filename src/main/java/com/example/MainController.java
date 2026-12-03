@@ -1,4 +1,5 @@
 package com.example;
+
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.stream.*;
@@ -16,7 +17,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.DirectoryChooser;
 import java.nio.charset.StandardCharsets;
 
-
 public class MainController {
     @FXML
     private ListView<String> folderList;
@@ -28,7 +28,7 @@ public class MainController {
     private Button addFolderButton;
 
     @FXML
-    private TreeView<Path> fileTreeView;
+    private TreeView<File> fileTreeView;
 
     @FXML
     private TextArea previewArea;
@@ -36,56 +36,34 @@ public class MainController {
     File selectDir = null;
     String selectDirPath = "";
     ObservableList<String> dirList = null;
-    
 
     @FXML
     private void initialize() {
-        // Hint: initialize() will be called when the associated FXML has been completely loaded.
+        // Hint: initialize() will be called when the associated FXML has been
+        // completely loaded.
         DirectoryChooser chooser = new DirectoryChooser();
         chooser.setTitle("フォルダを選択");
-        
-        
 
-        
-        //フォルダ追加ボタン
-        addFolderButton.setOnAction((e)->{
+        // フォルダ追加ボタン
+        addFolderButton.setOnAction((e) -> {
             selectDir = chooser.showDialog(null);
-            if(selectDir == null){
+            if (selectDir == null) {
                 return;
             }
             selectDirPath = selectDir.getPath();
-            System.out.println("パス："+ selectDirPath);
+            System.out.println("パス：" + selectDirPath);
             dirList = folderList.getItems();
             dirList.add(selectDirPath);
         });
 
-        Path path = Path.of(selectDirPath);
-        TreeItem<Path> root = new TreeItem<Path>(path);
+        // Path path = Path.of(selectDirPath);
 
-
-        folderList.setOnMouseClicked((MouseEvent)->{
-            
+        fileTreeView.setShowRoot(false); // ルートディレクトリを表示しない
+        folderList.setOnMouseClicked((MouseEvent) -> {
             String str = folderList.getSelectionModel().getSelectedItem();
             System.out.println(str);
-            try(Stream<Path> stream = Files.walk(Path.of(selectDirPath))){
-                stream.forEach(System.out::println);
-                stream.close();
-            }catch(IOException e){
-                System.out.println(e);
-            }
-            
-            // try (DirectoryStream<Path> stream = Files.newDirectoryStream(root.getValue())) {
-            // for (Path child : stream) {
-            //     root.getChildren().add(createLazyItem(child));
-            // }
-            // } catch (IOException | SecurityException e) {
-            //     // 必要に応じてログ出力など
-            // }
+            TreeItem<File> root = buildFolderTree.createNode(selectDir);            
+            fileTreeView.setRoot(root);
         });
-
-        
-        
-
-
     }
 }
