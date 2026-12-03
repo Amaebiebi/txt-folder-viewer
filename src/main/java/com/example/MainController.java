@@ -62,7 +62,7 @@ public class MainController {
         folderList.setOnMouseClicked((MouseEvent) -> {
             String str = folderList.getSelectionModel().getSelectedItem();
             System.out.println(str);
-            TreeItem<File> root = buildFolderTree.createNode(selectDir);            
+            TreeItem<File> root = BuildFolderTree.createNode(selectDir);            
             fileTreeView.setRoot(root);
         });
     }
