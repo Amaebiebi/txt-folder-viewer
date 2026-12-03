@@ -7,7 +7,7 @@ import javafx.scene.control.TreeItem;
 import java.io.File;
 import java.nio.file.*;
 
-public class buildFolderTree {
+public class BuildFolderTree {
     //TreeItem<Path> root = createNode(new File("/"));
 
     // private void createNode(){
@@ -60,7 +60,10 @@ public class buildFolderTree {
           private ObservableList<TreeItem<File>> buildChildren(TreeItem<File> TreeItem) {
               File f = TreeItem.getValue();
               if (f != null && f.isDirectory()) {
-                  File[] files = f.listFiles();
+                  File[] files = f.listFiles(path ->{
+                    // ディレクトリと.txtで終わるファイルのみ
+                    return path.isDirectory() || path.getName().toLowerCase().endsWith(".txt");
+                  });
                   if (files != null) {
                       ObservableList<TreeItem<File>> children = FXCollections.observableArrayList();
 
